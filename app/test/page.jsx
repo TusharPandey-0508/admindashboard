@@ -1,17 +1,35 @@
-"use server";
-const Page = () => {
-  const handleForm = async (formData) => {
+// "use server";
+// const Page = () => {
+//   const handleForm = async (formData) => {
    
 
-    console.log(formData);
-    const username = formData.get("username")
+//     console.log(formData);
+//     const username = formData.get("username")
+//     console.log("Hello!", username);
+//   };
+
+//   return (
+//     <div>
+//       <form action={handleForm}>
+//         <input type="text" name='username'  />
+//         <button>Send</button>
+//       </form>
+//     </div>
+//   );
+// };
+
+// export default Page;
+const Page = () => {
+  async function handleForm(formData) {
+    'use server'; // 👈 this is where it must be
+    const username = formData.get("username");
     console.log("Hello!", username);
-  };
+  }
 
   return (
     <div>
       <form action={handleForm}>
-        <input type="text" name='username'  />
+        <input type="text" name="username" />
         <button>Send</button>
       </form>
     </div>
